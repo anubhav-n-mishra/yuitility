@@ -960,6 +960,20 @@ export function getToolSeoDescription(tool: Tool): string {
 }
 
 export function getToolSteps(tool: Tool) {
+  if (tool.id === "standard-calculator") {
+    return [
+      "Enter an expression with the buttons or keyboard, then press = or Enter.",
+      "Use MS to store a value, M+ or M- to change memory, MR to recall it and MC to clear it.",
+      "Open History to review up to 20 recent calculations. Memory and history reset when the page reloads.",
+    ];
+  }
+  if (tool.id === "markdown-viewer") {
+    return [
+      "Choose Open .md File, then select a .md, .markdown or .txt file up to 5 MiB.",
+      "Edit the source beside the preview. Remote images stay blocked unless you enable them.",
+      "Download the Markdown source, export HTML or Word-compatible .doc, or use MD to PDF to open browser printing.",
+    ];
+  }
   if (tool.id === "number-base-converter") {
     return [
       "Select the input base, then enter an integer or finite fraction using a dot.",

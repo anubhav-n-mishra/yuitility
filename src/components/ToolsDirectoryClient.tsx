@@ -73,7 +73,7 @@ export default function ToolsDirectoryClient({ orderedCategories }: ToolsDirecto
             Directory of All Tools
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl font-normal">
-            Explore our entire suite of privacy-first utilities. Every tool executes directly in your browser with zero latency and zero server file uploads.
+            Find a calculator, file utility or developer tool by task. Tool inputs and selected files are processed in your browser. Optional AI chat and contact messages use servers.
           </p>
         </div>
 

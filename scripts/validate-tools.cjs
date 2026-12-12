@@ -48,6 +48,11 @@ async function main(){
   await fixture('SimpleInterestCalculator',{principal:1000,rate:10,timeValue:2,timeUnit:'years'},{'calc.totalAmountFormatted':'$1,200'});
   await fixture('InterestCalculator',{principal:1000,rate:10,timeYears:2,compounding:1},{'calc.simpleInterestFormatted':'$200','calc.compoundTotalFormatted':'$1,210'});
   await fixture('CompoundInterestCalculator',{initialPrincipal:1000,monthlyContribution:100,annualRate:0,years:2},{'calc.rawFinalBalance':3400,'calc.rawTotalInvested':3400});
+  for (const years of [10,20,30]) await check('CompoundInterestCalculator','500 monthly beginning-of-month projection '+years,{initialPrincipal:0,monthlyContribution:500,annualRate:8,years,compoundFreq:12},v=>{
+    const monthly=0.08/12, expected=500*((Math.pow(1+monthly,years*12)-1)/monthly)*(1+monthly);
+    close(v.calc.rawFinalBalance,expected,0.01);
+    close(v.calc.rawTotalInvested,500*12*years);
+  });
   await fixture('SipCalculator',{monthlyInvestment:100,expectedReturn:0,duration:2},{'calculations.maturityAmount':2400,'calculations.totalInvested':2400});
   await fixture('SipStepUpCalculator',{monthlySip:100,annualStepUp:10,returnRate:0,tenureYears:2},{'res.totalCorpus':2520,'res.totalInvested':2520});
   await fixture('SwpCalculator',{initialInvestment:100,monthlyWithdrawal:80,expectedReturn:0,tenureYears:1},{'stats.totalWithdrawn':100,'stats.finalBalance':0});

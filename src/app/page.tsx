@@ -381,6 +381,18 @@ export default function Home() {
           </div>
         </section>
 
+        <section aria-labelledby="quick-tasks-heading" className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-zinc-800 dark:bg-zinc-900/50">
+          <h2 id="quick-tasks-heading" className="text-lg font-bold text-zinc-950 dark:text-white">Start with a task</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: '/tools/standard-calculator', title: 'Calculate with memory', detail: 'Use M+, MR and a history of recent calculations.' },
+              { href: '/tools/compound-interest-calculator/500-a-month', title: 'Explore $500 a month', detail: 'Change the return and duration of an illustrative savings projection.' },
+              { href: '/tools/markdown-viewer', title: 'Open an MD file', detail: 'Preview and edit a local Markdown file without installing software.' },
+              { href: '/tools/image-compressor', title: 'Fit an image to a KB limit', detail: 'Check the actual output size before downloading.' },
+            ].map(task => <Link key={task.href} href={task.href} className="rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-blue-500 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-950"><span className="block font-semibold text-blue-700 dark:text-cyan-300">{task.title}</span><span className="mt-1 block text-sm text-zinc-600 dark:text-zinc-300">{task.detail}</span></Link>)}
+          </div>
+        </section>
+
         {/* Toolbar Header with Search, Filter & Sort */}
         <ScrollReveal delay={100} className="w-full relative z-10">
           <div id="tools-directory" className="max-w-7xl mx-auto space-y-6 scroll-mt-24">

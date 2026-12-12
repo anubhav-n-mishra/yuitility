@@ -1345,8 +1345,16 @@ const TOOL_FAQS_DB: Record<string, FAQItem[]> = {
 
   "standard-calculator": [
     {
+      question: "How do I use calculator memory (MS, M+, M-, MR and MC)?",
+      answer: "MS replaces memory with the displayed value. M+ adds the displayed value to memory; M- subtracts it. MR recalls the stored total, and MC clears it. For example, enter 125 and press MS, clear the display, enter 75 and press M+, then press MR to see 200. Clearing the display does not clear memory.",
+    },
+    {
+      question: "Does this calculator save my calculation history?",
+      answer: "History shows up to 20 recent calculations in this tab, newest first. Memory and history are held in page memory and reset when you reload or close the page. Copy any results you want to keep before leaving.",
+    },
+    {
       question: "What numerical precision and rounding does this calculator provide?",
-      answer: "Calculations use IEEE 754 double-precision floating-point arithmetic. Standard operations are rounded to avoid standard binary floating-point artifacts (like 0.1 + 0.2 = 0.30000000000000004) up to 10 decimal places.",
+      answer: "Calculations use JavaScript double-precision floating-point arithmetic. Equals formats finite results to up to 13 significant digits, which reduces visible binary artifacts but does not provide arbitrary-precision decimal arithmetic. Check important financial results independently.",
     },
     {
       question: "Are there calculation limits or operations throttling?",

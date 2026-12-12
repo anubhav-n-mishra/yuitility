@@ -570,7 +570,7 @@ export const TOOL_DEEP_CONTENT: Record<string, DeepContent> = {
   },
   "compound-interest-calculator": {
     "formula": {
-      "expression": "FV = P × (1 + i)ⁿ + C × [((1 + i)ⁿ − 1) ÷ i]",
+      "expression": "FV = P × (1 + i)ⁿ + C × [((1 + i)ⁿ − 1) ÷ i] × (1 + i)",
       "where": [
         "P — starting principal",
         "C — regular contribution per period",
@@ -594,8 +594,8 @@ export const TOOL_DEEP_CONTENT: Record<string, DeepContent> = {
           "value": "180"
         }
       ],
-      "result": "Final value approximately ₹25,17,744 — growth of ₹15,17,744 on ₹10,00,000 deposited.",
-      "takeaway": "Over the same 10 years, ₹1,00,000 at 10% simple interest returns ₹2,00,000 while compound returns ₹2,59,374. The ₹59,374 gap is interest earned on interest, and it widens non-linearly — doubling the period far more than doubles the gap."
+      "result": "With monthly compounding and contributions at the start of each month, final value is approximately ₹25,35,013: growth of ₹15,35,013 on ₹10,00,000 deposited.",
+      "takeaway": "The final (1 + i) factor gives each contribution one extra month of growth because it is deposited at the beginning of the month. At a zero rate, use P + C × n. For f compounding periods per year and annual decimal rate r, the effective monthly rate i is (1 + r/f)^(f/12) - 1. The model is an illustration and excludes taxes, fees, inflation and variable returns."
     }
   },
   "hra-calculator": {
@@ -1040,8 +1040,8 @@ export const TOOL_DEEP_CONTENT: Record<string, DeepContent> = {
           "value": "Displays word, character and line counts for the current source text, plus an approximate reading time."
         },
         {
-          "label": "1-Click PDF Compilation",
-          "value": "Applies CSS @media print styling, strips editor UI, and outputs clean paginated PDF without watermarks"
+          "label": "Print or save as PDF",
+          "value": "MD to PDF opens browser printing. Choose Save as PDF if available, then inspect page breaks, margins and long tables before sharing."
         },
         {
           "label": "1-Click Word Conversion",
