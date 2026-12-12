@@ -60,7 +60,7 @@
     "dompurify": "^3.4.17",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "framer-motion": "^12.43.0",
+    "framer-motion": "^13.2.0",
     "html2canvas": "^1.4.1",
     "jszip": "^3.10.1",
     "lucide-react": "^0.546.0",
