@@ -833,21 +833,33 @@ export const TOOL_PRESETS: ToolPreset[] = [
     "presetSlug": "500-a-month",
     "category": "finance",
     "seoTitle": "$500 a Month Investment Calculator: 10, 20 & 30 Years",
-    "seoDescription": "Calculate how much $500 invested monthly grows to in 10, 20, and 30 years at 8%, 10%, and 12% compound returns. Real wealth breakdown with charts.",
+    "seoDescription": "Explore $500 monthly contributions over 10, 20 or 30 years. Start from $0, adjust the illustrative rate, and compare contributions with projected growth.",
     "h1": "$500 a Month Investment Calculator",
-    "subtitle": "Discover how a consistent $500 monthly investment compounds into over $1,000,000 in index funds",
-    "badge": "$500/Month DCA Strategy",
+    "subtitle": "Model $500 contributed at the start of each month from a $0 balance. The 8% annual rate is an editable illustration, not a forecast; taxes, fees and inflation are excluded.",
+    "badge": "$500 monthly contribution",
     "presetParams": {
-      "initialPrincipal": 1000,
+      "initialPrincipal": 0,
       "initialMonthlyContribution": 500,
-      "initialAnnualRate": 10,
-      "initialYears": 25,
+      "initialAnnualRate": 8,
+      "initialYears": 30,
       "initialCurrency": "USD"
     },
     "faqs": [
       {
-        "question": "How much will $500 a month be in 25 years at 10% interest?",
-        "answer": "Investing $500 per month for 25 years at 10% annual return yields approximately $669,450 on a total out-of-pocket investment of just $151,000. In 30 years, it crosses $1,130,000."
+        "question": "How much could $500 a month grow to in 10, 20 or 30 years?",
+        "answer": "Starting at $0 with $500 added at the beginning of each month and an illustrative 8% nominal annual rate compounded monthly, the projected balances are $92,083 after 10 years, $296,474 after 20 years and $750,148 after 30 years, rounded to dollars. Contributions are $60,000, $120,000 and $180,000 respectively. These are constant-rate illustrations, not guaranteed investment returns."
+      },
+      {
+        "question": "What happens at a 0% return?",
+        "answer": "With a $0 starting balance and no growth, $500 a month totals $60,000 in 10 years, $120,000 in 20 years and $180,000 in 30 years. This separates your contributions from the extra growth assumed in a projection."
+      },
+      {
+        "question": "Are contributions made at the beginning or end of the month?",
+        "answer": "This calculator adds each monthly contribution before applying that month's growth. An end-of-month model produces a slightly smaller balance when the rate is positive. The default is monthly compounding; change the frequency, rate, starting balance and years to match the scenario you want to explore."
+      },
+      {
+        "question": "Does this account for investment risk, inflation, fees or taxes?",
+        "answer": "No. The calculation assumes a constant non-negative rate and does not model losses, variable returns, fees, taxes or inflation. Actual investments can lose value, and nominal dollars do not show future purchasing power."
       }
     ]
   },

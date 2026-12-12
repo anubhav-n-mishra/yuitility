@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
         destination: "https://www.yuitility.app/:path*",
         permanent: true,
       },
+      // Retired guides consolidated into their matching working tools.
+      { source: "/blog/extracting-zip-files-directly-in-browser", destination: "/tools/zip-extractor", permanent: true },
+      { source: "/blog/editing-pdf-metadata-for-privacy", destination: "/tools/pdf-metadata", permanent: true },
+      { source: "/blog/creating-classic-image-memes-free", destination: "/tools/meme-maker", permanent: true },
+      { source: "/blog/resizing-images-without-quality-loss", destination: "/tools/image-resizer", permanent: true },
+      { source: "/blog/generating-realistic-mock-datasets-for-testing", destination: "/tools/fake-data-generator", permanent: true },
+      { source: "/blog/converting-measurement-units-accurately", destination: "/tools/unit-converter", permanent: true },
+      { source: "/blog/calculating-retirement-corpus-inflation-impact", destination: "/tools/retirement-calculator", permanent: true },
       {
         source: "/html-sitemap",
         destination: "/sitemap",
