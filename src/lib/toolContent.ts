@@ -211,7 +211,7 @@ const CUSTOM_HOW_IT_WORKS: Record<string, string> = {
   "ohms-law-calculator":
     "Enter any two circuit parameters (Voltage, Current, Resistance, or Power). The calculator solves remaining electrical parameters using V = I × R equations.",
   "power-consumption-calculator":
-    "Enter appliance wattage, daily usage hours, and electricity rate per kWh. Computes daily and monthly kWh usage and total electric utility bill costs.",
+    "Choose average watts and operating hours, measured kWh per completed cycle, or the annual label rating. Enter your local rate to estimate daily, 30-day, and annual energy costs. Optionally compare two appliances, water use and capacity separately.",
   "speed-distance-time-calculator":
     "Select variable to solve (Speed, Distance, or Time) and enter known values. Calculates exact results using s = d / t physics formulas.",
   "image-color-picker":
@@ -615,15 +615,15 @@ const TOOL_FAQS_DB: Record<string, FAQItem[]> = {
   "power-consumption-calculator": [
     {
       question: "How do I calculate appliance kWh consumption?",
-      answer: "Formula: kWh = (Appliance Wattage × Hours Used Per Day × Days) / 1000."
+      answer: "For constant average power, kWh = watts × operating hours × days / 1000. For cycle-based appliances, use measured kWh per cycle × annual cycles, and add separately measured standby only if not already included."
     },
     {
       question: "How is monthly electricity bill estimated?",
-      answer: "Multiply total monthly kWh consumed by your local electric utility rate per kWh."
+      answer: "Multiply estimated energy for a 30-day period by the local flat tariff per kWh. Fixed charges, taxes and tiered tariffs are not included."
     },
     {
-      question: "Which appliances use the most electricity?",
-      answer: "Air conditioners, water heaters, space heaters, clothes dryers, and refrigerators account for the highest kWh usage."
+      question: "Can I compare dishwasher energy labels and capacity?",
+      answer: "Yes. Enter the annual kWh rating directly, or estimate a different cycle count using the original label test assumptions. Capacity and water use are reported separately; capacity does not determine electricity consumption."
     }
   ],
   "speed-distance-time-calculator": [

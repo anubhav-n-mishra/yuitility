@@ -928,7 +928,7 @@ const TOOL_SEO_DESCRIPTIONS: Record<string, string> = {
   "ohms-law-calculator":
     "Calculate Voltage (V), Current (I), Resistance (R), and Power (P) using Ohm's Law formulas with circuit calculation steps.",
   "power-consumption-calculator":
-    "Calculate appliance electricity usage in kWh and estimate monthly electric bill cost based on wattage and daily usage hours.",
+    "Estimate appliance energy costs using wattage, measured kWh per cycle or annual energy labels; compare usage, water and capacity separately.",
   "speed-distance-time-calculator":
     "Calculate Speed, Distance, or Time using the physics formula s = d / t. Supports km/h, mph, m/s, and pace conversions.",
   "image-color-picker":

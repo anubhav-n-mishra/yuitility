@@ -803,7 +803,7 @@
 ## Appliance Power & Electricity Bill Calculator
 - URL: https://www.yuitility.app/tools/power-consumption-calculator
 - Category: utility
-- Description: Calculate daily/monthly kWh power usage and electricity bill costs.
+- Description: Estimate daily, monthly and annual energy costs by wattage, cycle or annual label.
 
 ## Speed, Distance & Time Calculator
 - URL: https://www.yuitility.app/tools/speed-distance-time-calculator

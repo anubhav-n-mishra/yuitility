@@ -86,7 +86,7 @@
 - [Crypto Profit / Loss Calculator](https://www.yuitility.app/tools/crypto-profit-calculator): Calculate cryptocurrency buy/sell trade profits, ROI %, and fees.
 - [Calorie Deficit & Surplus Calculator](https://www.yuitility.app/tools/calorie-deficit-calculator): Determine daily calorie targets for weight loss or muscle gain.
 - [Ohm's Law Calculator (V = I × R)](https://www.yuitility.app/tools/ohms-law-calculator): Calculate voltage, current, resistance, and electrical power.
-- [Appliance Power & Electricity Bill Calculator](https://www.yuitility.app/tools/power-consumption-calculator): Calculate daily/monthly kWh power usage and electricity bill costs.
+- [Appliance Power & Electricity Bill Calculator](https://www.yuitility.app/tools/power-consumption-calculator): Estimate daily, monthly and annual energy costs by wattage, cycle or annual label.
 - [Speed, Distance & Time Calculator](https://www.yuitility.app/tools/speed-distance-time-calculator): Solve physics equations for travel speed, distance, or ETA time.
 - [Image Eyedropper & Color Picker](https://www.yuitility.app/tools/image-color-picker): Upload any image to pick pixel color codes (HEX, RGB) instantly.
 - [SVG to PNG Converter](https://www.yuitility.app/tools/svg-to-png-converter): Convert SVG vector images into high-resolution PNG downloads.
