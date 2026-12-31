@@ -103,7 +103,16 @@ async function main(){
   await fixture('UnitConverter',{category:'Temperature',fromUnit:'Celsius',toUnit:'Fahrenheit',inputValue:'100'},{result:'212'});
   await fixture('UnitConverter',{category:'Length',fromUnit:'Foot',toUnit:'Meter',inputValue:'1'},{result:'0.3048'});
   await fixture('SpeedDistanceTimeCalculator',{distance:'180',time:'3',solveFor:'speed'},{result:'60.00'});
-  await fixture('PowerConsumptionCalculator',{wattage:1000,hoursPerDay:2,costPerKwh:3},{dailyKwh:2,monthlyKwh:60,dailyCost:6});
+  await check('PowerConsumptionCalculator','Legacy watts and hourly usage',{},(v,t)=>{
+    const input={...v.primary,wattage:1000,hoursPerDay:2};t.set('primary',input);const updated=t.set('costPerKwh',3).values;
+    close(updated.first.dailyKwh,2);close(updated.first.monthlyKwh,60);close(updated.first.dailyCost,6);
+  });
+  await check('PowerConsumptionCalculator','Cycle and annual label calculations',{},(v,t)=>{
+    const a=t.set('primary',{...v.primary,mode:'cycle',cycleKwh:1.2,cyclesPerYear:200,standbyKwh:10,waterPerCycle:12}).values.first;
+    close(a.yearlyKwh,250);close(a.waterLitersYear,2400);
+    const b=t.set('primary',{...v.primary,mode:'label',labelKwh:240,adjustLabel:true,referenceCycles:215,cyclesPerYear:430,standbyKwh:25}).values.first;
+    close(b.yearlyKwh,455);
+  });
   await fixture('MeetingCostCalculator',{attendees:4,hourlyRate:60,durationMins:30},{totalCost:120});
   await fixture('BmiCalculator',{weightKg:80,heightCm:200},{'calc.bmi':'20.0'});
   await fixture('BmrCalculator',{gender:'male',age:30,weightKg:70,heightCm:175},{'stats.bmr':1649});

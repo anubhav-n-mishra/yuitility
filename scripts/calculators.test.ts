@@ -208,3 +208,71 @@ test('All 241 sitemap URLs, 36 presets and contextual links derive from actual r
   }
   for(const post of BLOG_POSTS)assert.equal(post.readTime,readingTime(post.content));
 });
+
+// Appliance energy modes use independently calculated examples and preserve the historic 30-day month.
+import { defaultApplianceScenario, estimateAppliance, compareAppliances, type ApplianceScenario } from '../src/lib/applianceEnergy';
+const energy = (overrides:Partial<ApplianceScenario>, rate:number|string=8) => {
+  const result=estimateAppliance({...defaultApplianceScenario(),...overrides},rate);
+  if (result.ok === false) assert.fail(result.error);
+  return result;
+};
+test('Appliance watts: constant power, monthly cost, day/year consistency and zero usage',()=>{
+  const r=energy({wattage:1000,hoursPerDay:2},3);
+  assert.equal(r.dailyKwh,2);assert.equal(r.monthlyKwh,60);assert.equal(r.yearlyKwh,730);assert.equal(r.dailyCost,6);assert.equal(r.yearlyCost,2190);
+  assert.equal(energy({wattage:2000,hoursPerDay:0}).yearlyKwh,0);
+  assert.equal(energy({wattage:100,hoursPerDay:24},0).yearlyCost,0);
+});
+test('Measured cycle + independent standby, and optional water in liters or US gallons',()=>{
+  const r=energy({mode:'cycle',cycleKwh:1.2,cyclesPerYear:200,standbyKwh:10,waterPerCycle:12,capacity:8});
+  assert.equal(r.yearlyKwh,250);assert.equal(r.yearlyCost,2000);assert.equal(r.waterLitersYear,2400);assert.equal(r.capacity,8);
+  close(r.dailyKwh,250/365);close(r.monthlyKwh,250*30/365);
+  const g=energy({mode:'cycle',cycleKwh:0.8,cyclesPerYear:215,waterPerCycle:3.2,waterUnit:'gallons'});
+  close(g.waterLitersYear!,3.2*3.785411784*215);
+  assert.equal(energy({mode:'cycle',cycleKwh:1,cyclesPerYear:0,standbyKwh:10}).yearlyKwh,10);
+});
+test('Direct annual label stays as printed; standby never added twice, capacity independent',()=>{
+  for(const capacity of [8,10,12,20]) {
+    const r=energy({mode:'label',labelKwh:240,cyclesPerYear:'',standbyKwh:25,capacity},.14);
+    assert.equal(r.yearlyKwh,240); close(r.yearlyCost,33.6);assert.equal(r.basis,'label-direct');assert.equal(r.capacity,capacity);
+  }
+  assert.equal(energy({mode:'label',labelKwh:240,waterPerCycle:12,cyclesPerYear:180}).waterLitersYear,2160);
+});
+test('Cycle adjustment uses flexible reference; known standby not scaled, unknown is approximate',()=>{
+  const adjusted={mode:'label' as const,labelKwh:240,adjustLabel:true,referenceCycles:215,cyclesPerYear:430};
+  assert.equal(energy({...adjusted,standbyKwh:25}).yearlyKwh,455);
+  const approximate=energy({...adjusted,standbyKwh:''});close(approximate.yearlyKwh,480);assert.equal(approximate.basis,'label-proportional');
+  assert.equal(energy({...adjusted,cyclesPerYear:0,standbyKwh:25}).yearlyKwh,25);
+  close(energy({...adjusted,referenceCycles:184,cyclesPerYear:184,standbyKwh:25}).yearlyKwh,240);
+});
+test('Compare energy, tariff and water separately, with no invented water or capacity effect',()=>{
+  const a=energy({mode:'cycle',cycleKwh:1.2,cyclesPerYear:200,waterPerCycle:12,capacity:8},5);
+  const b=energy({mode:'cycle',cycleKwh:.8,cyclesPerYear:200,waterPerCycle:10,capacity:12},5);
+  const diff=compareAppliances(a,b)!;close(diff.yearlyKwhDifference,80);close(diff.yearlyCostDifference,400);close(diff.yearlyWaterLitersDifference!,400);
+  assert.equal(compareAppliances(a,energy({mode:'label'}))!.yearlyWaterLitersDifference,null);
+  assert.equal(energy({mode:'cycle',kind:'dryer',waterPerCycle:12}).waterLitersYear,null);
+});
+test('Blank, nonfinite, negative, out-of-range and invalid reference values are rejected',()=>{
+  for(const overrides of [
+    {wattage:''},{wattage:-1},{wattage:Infinity},{hoursPerDay:25},{hoursPerDay:NaN},
+    {mode:'cycle',cyclesPerYear:-1},{mode:'cycle',cyclesPerYear:1.5},{mode:'cycle',cycleKwh:''},{mode:'cycle',standbyKwh:-3},{mode:'cycle',waterPerCycle:-1},{mode:'cycle',capacity:-2},
+    {mode:'label',labelKwh:NaN},{mode:'label',adjustLabel:true,referenceCycles:0},{mode:'label',adjustLabel:true,referenceCycles:''},{mode:'label',adjustLabel:true,standbyKwh:241},
+  ] as Partial<ApplianceScenario>[]) assert.equal(estimateAppliance({...defaultApplianceScenario(),...overrides},8).ok,false,JSON.stringify(overrides));
+  for(const rate of ['',-1,Infinity,NaN])assert.equal(estimateAppliance(defaultApplianceScenario(),rate).ok,false);
+});
+
+test('304 appliance scenarios cross-check independent energy, water and cost arithmetic',()=>{
+  let count=0;
+  for(const w of [0,50,1500,2500])for(const h of [0,.25,2,24])for(const r of [0,.14,8,22]){
+    const p=energy({wattage:w,hoursPerDay:h},r);
+    close(p.yearlyKwh,w*h*.365);close(p.monthlyCost,w*h*.03*r);count++;
+  }
+  for(const label of [0,240,500])for(const ref of [184,215,365])for(const use of [0,100,215,365])for(const standby of ['',0,label/4,label]){
+    const p=energy({mode:'label',labelKwh:label,adjustLabel:true,referenceCycles:ref,cyclesPerYear:use,standbyKwh:standby,capacity:12},.14);
+    const fixed=Number(standby);close(p.yearlyKwh,(label-fixed)*use/ref+fixed);count++;
+  }
+  for(const kwh of [0,.5,1.2,4])for(const cycles of [0,52,215,400])for(const standby of ['',0,10])for(const units of ['liters','gallons'] as const){
+    const p=energy({mode:'cycle',cycleKwh:kwh,cyclesPerYear:cycles,standbyKwh:standby,waterPerCycle:3.2,waterUnit:units},8);
+    close(p.yearlyKwh,kwh*cycles+Number(standby));close(p.waterLitersYear!,3.2*cycles*(units==='liters'?1:3.785411784));count++;
+  }
+  assert.equal(count,304);
+});
